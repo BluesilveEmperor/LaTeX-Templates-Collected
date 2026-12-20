@@ -7,7 +7,7 @@
 ## 目录结构
 
 ```
-lsu-thesis-template/
+Lishui-University/
 ├── README.md                  # 本说明
 ├── main.tex                   # 论文主文件（示例，改这里）
 ├── main.pdf                   # 编译样例

@@ -6,7 +6,7 @@
 ## 目录结构
 
 ```
-xjnu-thesis-template/
+Xinjiang-Normal-University/
 ├── README.md                       # 本说明
 ├── main.tex                        # 论文主文件（示例，改这里）
 ├── main.pdf                        # 编译样例（10 页，供预览）
