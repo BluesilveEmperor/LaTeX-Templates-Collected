@@ -1,0 +1,4 @@
+# latexmk 配置：XeLaTeX + BibTeX 一键编译（latexmk 或 latexmk -pvc）
+$pdf_mode = 5;                 # 5 = xelatex
+$bibtex_use = 2;               # 需要时自动运行 bibtex
+@default_files = ('main.tex');

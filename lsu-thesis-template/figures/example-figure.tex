@@ -1,0 +1,29 @@
+% 示例插图源文件：用 XeLaTeX 编译生成 figures/example-figure.pdf
+\documentclass[border=2pt]{standalone}
+\usepackage[fontset=windows]{ctex}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\begin{document}
+\begin{tikzpicture}
+  \begin{axis}[
+    ybar,
+    width=9.2cm, height=5.0cm,
+    bar width=9pt,
+    ymin=0, ymax=50,
+    ylabel={占比（\%）},
+    symbolic x coords={非常满意, 比较满意, 一般, 不太满意, 不满意},
+    xtick=data,
+    enlarge x limits=0.14,
+    legend style={at={(0.5,1.03)}, anchor=south, legend columns=3, draw=none, font=\small},
+    tick label style={font=\small},
+    label style={font=\small},
+    ymajorgrids,
+    grid style={dashed, gray!30},
+  ]
+    \addplot coordinates {(非常满意,32) (比较满意,41) (一般,18) (不太满意,6) (不满意,3)};
+    \addplot coordinates {(非常满意,24) (比较满意,38) (一般,24) (不太满意,10) (不满意,4)};
+    \addplot coordinates {(非常满意,18) (比较满意,35) (一般,28) (不太满意,13) (不满意,6)};
+    \legend{城区小学, 乡镇小学A, 乡镇小学B}
+  \end{axis}
+\end{tikzpicture}
+\end{document}

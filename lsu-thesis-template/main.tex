@@ -1,0 +1,143 @@
+% !TEX program = xelatex
+% !TEX bibtex = bibtex
+% =====================================================================
+%  丽水学院本科毕业论文（设计）LaTeX 模板 —— 主文件
+%  依据教师教育学院 2026 届《6正文格式及参考文献.docx》与《00.封面.docx》
+%
+%  编译（任选其一）：
+%    1) latexmk                （读取 latexmkrc，自动 xelatex + bibtex）
+%    2) xelatex main → bibtex main → xelatex main → xelatex main
+%
+%  文档类选项：
+%    文史类（默认）：\documentclass{lsu-thesis}
+%    理工类：        \documentclass[science]{lsu-thesis}   % 第1章 / 1.1 / 1.1.1
+% =====================================================================
+\documentclass{lsu-thesis}
+
+% ---------------- 封面信息 ----------------
+\covertitle{山区小学课后服务实施现状与对策研究}
+\covercollege{教师教育学院}
+\covermentor{李××}
+\coverrank{副教授}
+\covermentorii{}                      % 无校外导师可留空
+\coverclass{小学教育221}
+\covername{张××}
+\coverid{2022010101}
+\coveryear{2026}
+\coverdate{2026年5月}
+
+% ---------------- 页眉（按学院实际填写） ----------------
+\lsuheader{丽水学院教师教育学院2026届学生毕业论文（设计）}
+
+\begin{document}
+
+% ==================== 封面 ====================
+\makecover
+
+% ==================== 中文摘要 ====================
+\begin{cnabstract}
+本文以丽水市××区三所小学为研究对象，采用问卷调查与访谈相结合的方法，对课后服务的实施现状进行调查。研究发现，当前课后服务存在内容供给单一、师资负担较重、家校协同不足等问题，并从课程建设、师资保障、家校合作三个方面提出改进建议，以期为提升课后服务质量提供参考。
+\end{cnabstract}
+\cnkeywords{课后服务；小学；家校协同}
+
+% ==================== 英文摘要 ====================
+\entitle{Research on the Implementation Status and Countermeasures of After-school Services in Mountainous Primary Schools}
+\enauthorinfo{Primary Education}{Class 221}{Zhang ××}{Li ××}
+\begin{enabstract}
+Taking three primary schools in ×× District of Lishui as the research objects, this paper investigates the current situation of after-school services by means of questionnaires and interviews. It is found that there are some problems, such as the single supply of service content, the heavy burden on teachers and the insufficient cooperation between family and school. Suggestions are put forward from three aspects: curriculum construction, teacher guarantee and home-school cooperation.
+\end{enabstract}
+\enkeywords{after-school service; primary school; home-school cooperation}
+
+% ==================== 目录 ====================
+\tableofcontents
+
+% ==================== 正文 ====================
+\startbody
+
+\lsusectionstar{引\hspace{0.5em}言}
+课后服务是落实“双减”政策的重要举措。近年来，丽水市各小学陆续开展课后服务工作，但在山区学校，受师资、经费与生源分布等因素影响，课后服务的实施效果仍存在较大差异。本文在梳理已有研究的基础上，对丽水市××区三所小学的课后服务实施现状展开调查，分析存在的问题并提出改进建议。
+
+\section{研究背景与意义}
+\subsection{研究背景}
+2021 年，中共中央办公厅、国务院办公厅印发《关于进一步减轻义务教育阶段学生作业负担和校外培训负担的意见》，明确提出要提升学校课后服务水平，满足学生多样化需求\citep{zhongban2021}。此后，各地小学课后服务迅速铺开。
+
+\subsection{研究意义}
+从理论上看，本文丰富了山区小学课后服务研究的地方性案例；从实践上看，研究结论可为教育行政部门和学校优化课后服务供给提供参考。
+
+\section{研究方法与设计}
+\subsection{研究对象}
+本文选取丽水市××区三所小学作为研究对象，其中城区小学一所、乡镇中心小学两所，共发放学生问卷 360 份，回收有效问卷 342 份，有效回收率为 95.0\%。
+
+\subsection{研究工具}
+研究工具包括《小学课后服务实施现状调查问卷》和半结构化访谈提纲。问卷采用李克特五点计分法，内容涵盖服务内容、师资保障、家校协同三个维度\citep{liu1987}。
+
+\section{结果与分析}
+\subsection{课后服务内容供给情况}
+调查结果显示，三所小学的课后服务均以作业辅导为主，兴趣类课程开设比例偏低。各校课后服务内容分布如表\ref{tab:content}所示。
+
+\begin{table}[htbp]
+  \centering
+  \caption{三所小学课后服务内容分布（\%）}
+  \label{tab:content}
+  \begin{tabular}{lccc}
+    \toprule
+    服务内容 & 城区小学 & 乡镇小学 A & 乡镇小学 B \\
+    \midrule
+    作业辅导   & 78.5 & 86.2 & 88.4 \\
+    体育锻炼   & 52.3 & 41.7 & 38.9 \\
+    艺术兴趣   & 46.8 & 28.5 & 22.6 \\
+    科学探究   & 31.2 & 16.4 & 12.3 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{师资保障与家校协同}
+在师资方面，多数教师每周承担课后服务 3 次以上，工作负担明显加重。家校协同方面，家长参与课后服务评价的比例不足三成。为检验服务频次与家长满意度的关系，构建如下回归模型：
+\begin{equation}
+  Y = \beta_0 + \beta_1 X_1 + \beta_2 X_2 + \varepsilon
+  \label{eq:model}
+\end{equation}
+式(\ref{eq:model})中，$Y$ 表示家长满意度，$X_1$ 表示课后服务频次，$X_2$ 表示家校沟通频率，$\varepsilon$ 为随机误差项。调查数据的总体分布如图\ref{fig:sat}所示。
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.72\textwidth]{figures/example-figure.pdf}
+  \caption{三所小学家长对课后服务的满意度分布}
+  \label{fig:sat}
+\end{figure}
+
+\section{结论与建议}
+\subsection{研究结论}
+本文调查发现，山区小学课后服务整体开展较好，但仍存在内容供给单一、教师负担偏重、家校协同不足等问题。
+
+\subsection{改进建议}
+一是丰富课程供给，引入社会资源；二是完善师资保障，落实课后服务补贴；三是健全家校沟通机制，提高家长参与度。
+
+\lsusectionstar{结\hspace{0.5em}论}
+课后服务是学校教育的有益延伸。只有立足山区实际，在课程、师资与家校协同上持续发力，才能真正把课后服务办成学生受益、家长满意的民心工程。
+
+% ==================== 参考文献 ====================
+% 方式一（默认）：BibTeX + references.bib，样式 gbt7714-numerical（国标 GB/T 7714-2015）
+\nocite{*}   % 示例：列出 references.bib 中全部条目；正式写作请删除本行，只保留正文引用过的文献
+\bibliography{references}
+
+% 方式二（不运行 BibTeX 时）：注释掉上面的 \bibliography，改用下面的手工写法
+% \begin{thesisbib}
+% \lsuitem{[1] 司马迁. 史记·老子韩非列传[M]. 北京: 中华书局, 1973: 258-260.}
+% \lsuitem{[2] 金显一, 王昌伙, 江磊, 等. 一种用于检测的技术[J]. 清华大学学报(自然科学版), 1993(3): 34-39.}
+% \end{thesisbib}
+
+% ==================== 致谢 ====================
+\lsuheading{致\hspace{0.8em}谢}
+本文从选题、开题到撰写、修改，始终得到指导教师李××副教授的悉心指导。李老师严谨的治学态度和耐心细致的指导使我受益匪浅，在此表示诚挚的感谢。同时感谢参与调查的各小学师生和家长，以及给予帮助的同学和家人。
+
+\vspace{2\baselineskip}
+{\raggedleft 作者\quad\par}
+{\raggedleft 2026年5月\par}
+
+% ==================== 附录（可选） ====================
+\lsuheading{附\hspace{0.8em}录}
+\noindent\textbf{附录A\quad 小学课后服务实施现状调查问卷}\par
+（此处附问卷、访谈提纲或程序清单等）
+
+\end{document}
